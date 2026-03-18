@@ -1,0 +1,3 @@
+field.sdf          # generated — collaborator runs generate_world.py to make their own
+__pycache__/
+*.pyc
