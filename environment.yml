@@ -1,0 +1,9 @@
+name: ros_env
+channels:
+  - robostack-jazzy
+  - conda-forge
+  - defaults
+dependencies:
+  - ros-jazzy-desktop
+  - ros-dev-tools
+  - ros-jazzy-ros-gz
