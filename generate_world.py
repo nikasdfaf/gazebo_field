@@ -8,8 +8,12 @@ Pieces:
   -  8 Nebulite  inside cave,  8 Nebulite  outside cave
 """
 
+import os
 import random
 import math
+
+# Mesh directory — derived from this script's location, works on any machine/clone
+MESH_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "meshes")
 
 # ── Piece physical properties ─────────────────────────────────────────────────
 NEBULITE_MASS   = 0.025135   # kg
@@ -77,7 +81,7 @@ def piece_sdf(name, mesh_file, mass, radius, x, y, z, visual_z_offset=0.0):
         <visual name="visual">
           {visual_pose}<geometry>
             <mesh>
-              <uri>file:///Users/nik/gazebo_field/meshes/{mesh_file}</uri>
+              <uri>file://{MESH_DIR}/{mesh_file}</uri>
             </mesh>
           </geometry>
         </visual>
@@ -100,7 +104,6 @@ def robot_sdf(x=0.0, y=0.0):
     STL is Y-axis-up, so a roll of +pi/2 is applied to make local Y point world-Z-up.
     After rotation: local Y -> world Z, local Z -> world -Y.
     """
-    import math
     mass = 5.5          # kg — midpoint of 4–7 kg range
     # STL bounding box extents in metres (local frame, pre-rotation)
     w = 0.2587          # X extent
@@ -130,7 +133,7 @@ def robot_sdf(x=0.0, y=0.0):
         <visual name="visual">
           <geometry>
             <mesh>
-              <uri>file:///Users/nik/gazebo_field/meshes/bot.STL</uri>
+              <uri>file://{MESH_DIR}/bot.STL</uri>
               <scale>0.001 0.001 0.001</scale>
             </mesh>
           </geometry>
@@ -223,7 +226,7 @@ def generate():
         <visual name="visual">
           <geometry>
             <mesh>
-              <uri>file:///Users/nik/gazebo_field/meshes/field.gltf</uri>
+              <uri>file://{MESH_DIR}/field.gltf</uri>
               <scale>1 1 1</scale>
             </mesh>
           </geometry>
@@ -249,7 +252,7 @@ def generate():
 </sdf>
 """
 
-    out = "/Users/nik/gazebo_field/field.sdf"
+    out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "field.sdf")
     with open(out, "w") as f:
         f.write(sdf)
     print(f"Written {out} with {idx} game pieces.")
